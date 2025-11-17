@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bakery Reports — Home Bakery</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+<!-- Font Awesome Icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    padding-top: 80px;
+    padding-bottom: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background-color: #f7eadf;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: background 1.2s ease-in-out;
+  }
+
+  /* HEADER */
+  .top-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 70px;
+    background: rgba(255, 247, 240, 0.85);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    z-index: 1000;
+  }
+
+  .marquee {
+    display: inline-block;
+    white-space: nowrap;
+    padding-left: 100%;
+    animation: scrollText 28s linear infinite;
+  }
+
+  .marquee .text-segment {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: transparent;
+    background: linear-gradient(90deg, #b45309, #d97706, #fbbf24, #eab308);
+    -webkit-background-clip: text;
+  }
+
+  .marquee .icon {
+    font-size: 26px;
+    margin: 0 8px;
+    color: #d97706;
+  }
+
+  @keyframes scrollText {
+    0%   { transform: translateX(0%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* MAIN CONTAINER */
+  .container {
+    background: rgba(255,255,255,0.75);
+    padding: 45px 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    text-align: center;
+    max-width: 700px;
+    width: 100%;
+    margin-top: 50px;
+    backdrop-filter: blur(10px);
+  }
+
+  .container h2 {
+    margin: 0 0 35px;
+    font-size: 30px;
+    font-weight: 800;
+    color: #7c2d12;
+  }
+
+  /* REPORT LINKS */
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  li a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 24px;
+    border-radius: 14px;
+    background: rgba(244, 236, 228, 0.6);
+    border: 1px solid rgba(0,0,0,0.1);
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: 600;
+    color: #b45309;
+    transition: all 0.3s ease;
+  }
+
+  li a:hover {
+    background: rgba(255, 228, 196, 0.9);
+    box-shadow: 0 8px 20px rgba(210, 140, 70, 0.35);
+    color: #7c2d12;
+    transform: translateY(-3px);
+  }
+
+  li i {
+    font-size: 26px;
+    color: #d97706;
+    transition: transform 0.3s ease, color 0.3s ease;
+  }
+
+  li a:hover i {
+    transform: rotate(8deg) scale(1.05);
+    color: #7c2d12;
+  }
+
+  /* FOOTER */
+  .footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: linear-gradient(90deg, #fef3c7, #fde68a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b4f29;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 -3px 10px rgba(0,0,0,0.1);
+  }
+
+  .footer span {
+    color: #b45309;
+    font-weight: 700;
+  }
+</style>
+</head>
+
+<body>
+  <!-- Top Scrolling Header -->
+  <div class="top-header">
+    <div class="marquee">
+      <span class="icon">🥐</span><span class="text-segment">Home Bakery</span>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <h2></h2>
+    <ul>
+      <li>
+        <a href="https://691aedfe9bc0599483ae9019--meek-chebakia-6b3712.netlify.app/" target="_blank" rel="noopener">
+          <i class="fa-solid fa-bread-slice"></i>Daily Sales Report
+        </a>
+      </li>
+
+    </ul>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    © 2025 <span> Home Bakery </span> | Financial Reports.
+  </div>
+
+  <!-- Background Script -->
+  <script>
+    const images = [
+      'https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38',
+      'https://images.unsplash.com/photo-1483695028939-5bb13f8648b0',
+      'https://images.unsplash.com/photo-1608198093002-ad4e005484f9',
+      'https://images.unsplash.com/photo-1509440159598-3be4873e7f10'
+    ];
+
+    let current = 0;
+    function changeBackground() {
+      document.body.style.backgroundImage = `url('${images[current]}')`;
+      current = (current + 1) % images.length;
+    }
+
+    changeBackground();
+    setInterval(changeBackground, 9000);
+  </script>
+</body>
+</html>
